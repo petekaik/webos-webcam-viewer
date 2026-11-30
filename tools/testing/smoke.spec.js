@@ -129,8 +129,8 @@ async function waitForVisible(page, selectors, timeoutMs) {
  * change settings and reload still see their own changes.
  */
 const HOME_CAMERAS = [
-	{id: 'front', name: 'Front', hls: 'http://192.168.0.10/hls/front/index.m3u8', snapshot: 'http://192.168.0.10/snap/front.jpg'},
-	{id: 'back', name: 'Back', hls: 'http://192.168.0.10/hls/back/index.m3u8', snapshot: 'http://192.168.0.10/snap/back.jpg'}
+	{id: 'front', name: 'Front', hls: 'http://192.0.2.10/hls/front/index.m3u8', snapshot: 'http://192.0.2.10/snap/front.jpg'},
+	{id: 'back', name: 'Back', hls: 'http://192.0.2.10/hls/back/index.m3u8', snapshot: 'http://192.0.2.10/snap/back.jpg'}
 ];
 
 function seedHome(page) {
@@ -141,7 +141,7 @@ function seedHome(page) {
 			}
 			if (!window.localStorage.getItem('webcamviewer.prefs.v1')) {
 				window.localStorage.setItem('webcamviewer.prefs.v1', JSON.stringify(
-					{confirmExit: true, debug: false, loggerServer: '', alertsUrl: 'http://192.168.0.11:8790'}));
+					{confirmExit: true, debug: false, loggerServer: '', alertsUrl: 'http://192.0.2.11:8790'}));
 			}
 		} catch (err) { /* storage blocked */ }
 	}, HOME_CAMERAS);
@@ -353,9 +353,9 @@ test('a camera returning 404 does not crash the grid', async function ({page}) {
 const STORAGE_KEY = 'webcamviewer.cameras.v1';
 
 const SEEDED_CAMERAS = [
-	{id: 'front', name: 'Front', hls: 'http://192.168.0.10:8888/front/index.m3u8', snapshot: 'https://192.168.0.42/snap.jpeg'},
-	{id: 'back', name: 'Back', hls: 'http://192.168.0.10:8888/back/index.m3u8', snapshot: 'https://192.168.0.43/snap.jpeg'},
-	{id: 'porch', name: 'Porch', hls: 'http://192.168.0.10:8888/porch/index.m3u8', snapshot: 'https://192.168.0.42/snap.jpeg'}
+	{id: 'front', name: 'Front', hls: 'http://192.0.2.10:8888/front/index.m3u8', snapshot: 'https://192.0.2.42/snap.jpeg'},
+	{id: 'back', name: 'Back', hls: 'http://192.0.2.10:8888/back/index.m3u8', snapshot: 'https://192.0.2.43/snap.jpeg'},
+	{id: 'porch', name: 'Porch', hls: 'http://192.0.2.10:8888/porch/index.m3u8', snapshot: 'https://192.0.2.42/snap.jpeg'}
 ];
 
 function seedCameras(page, list) {
@@ -460,8 +460,8 @@ test('adding a third camera through the form yields 3 tiles', async function ({p
 	await expect(page.locator('#form-screen')).toBeVisible();
 
 	await page.locator('#form-name').fill('Porch');
-	await page.locator('#form-url').fill('http://192.168.0.10:8888/porch/index.m3u8');
-	await page.locator('#form-snapshot').fill('https://192.168.0.42/snap.jpeg');
+	await page.locator('#form-url').fill('http://192.0.2.10:8888/porch/index.m3u8');
+	await page.locator('#form-snapshot').fill('https://192.0.2.42/snap.jpeg');
 	await pressOkOn(page, '#form-save');
 
 	// Save returns to the Cameras page, then Back -> menu -> grid.
@@ -543,7 +543,7 @@ test('reset to defaults restores the public demo camera', async function ({page}
 
 /* --------------------------------------------------------------- alerts */
 
-const ALERTS_BASE = 'http://192.168.0.11:8790';
+const ALERTS_BASE = 'http://192.0.2.11:8790';
 
 const ALERTS_SETTINGS_DEFAULTS = {
 	enabled: true,
@@ -744,7 +744,7 @@ test('unreachable service shows the retry message and Back returns to the menu',
 	await pressOkOn(page, '[data-action="menu-notifications"]');
 	await expect(page.locator('#notifications-screen')).toBeVisible({timeout: 3000});
 	await expect(page.locator('#alerts-list')).toContainText(
-		'Alert service unreachable (192.168.0.11). OK to retry', {timeout: 6000});
+		'Alert service unreachable (192.0.2.11). OK to retry', {timeout: 6000});
 
 	await sendKey(page, 'Back', 461);
 	await expect(page.locator('#settings-screen')).toBeVisible({timeout: 3000});
@@ -991,10 +991,10 @@ test('Developer: log server and alert service validate and save to prefs', async
 	await expect(page.locator('#developer-save-status')).toContainText('Not saved');
 	expect((await readPrefs(page)).loggerServer).toBe('');
 
-	await page.locator('#dev-logger').fill('192.168.0.10:8765');
+	await page.locator('#dev-logger').fill('192.0.2.10:8765');
 	await pressOkOn(page, '[data-action="developer-logger"]');
 	await expect(page.locator('#developer-save-status')).toContainText('Saved');
-	expect((await readPrefs(page)).loggerServer).toBe('192.168.0.10:8765');
+	expect((await readPrefs(page)).loggerServer).toBe('192.0.2.10:8765');
 
 	await page.locator('#dev-alerts').fill('ftp://nope');
 	await pressOkOn(page, '[data-action="developer-alerts"]');
@@ -1024,11 +1024,11 @@ test('Developer: Import settings loads cameras and addresses from a URL; bad fil
 	page.on('pageerror', function (err) { errors.push(err); });
 	await routeCameras(page);
 	// Registered after routeCameras' catch-all: Playwright tries the newest route first.
-	await page.route('http://192.168.0.10/config.local.json', function (route) {
+	await page.route('http://192.0.2.10/config.local.json', function (route) {
 		route.fulfill({status: 200, headers: {'access-control-allow-origin': '*', 'content-type': 'application/json'},
-			body: JSON.stringify({cameras: HOME_CAMERAS, loggerServer: '192.168.0.20:8765', alertsUrl: 'http://192.168.0.11:8790', debug: false})});
+			body: JSON.stringify({cameras: HOME_CAMERAS, loggerServer: '192.0.2.20:8765', alertsUrl: 'http://192.0.2.11:8790', debug: false})});
 	});
-	await page.route('http://192.168.0.10/bad.json', function (route) {
+	await page.route('http://192.0.2.10/bad.json', function (route) {
 		route.fulfill({status: 200, headers: {'access-control-allow-origin': '*'}, body: '{"cameras": [{"id": "x"}]}'});
 	});
 	await page.goto(APP_URL, {waitUntil: 'load'});
@@ -1036,16 +1036,16 @@ test('Developer: Import settings loads cameras and addresses from a URL; bad fil
 
 	await openSettings(page);
 	await openSettingsPage(page, 'developer');
-	await page.locator('#dev-import').fill('http://192.168.0.10/bad.json');
+	await page.locator('#dev-import').fill('http://192.0.2.10/bad.json');
 	await pressOkOn(page, '[data-action="developer-import"]');
 	await expect(page.locator('#developer-save-status')).toContainText('Not imported');
 
-	await page.locator('#dev-import').fill('http://192.168.0.10/config.local.json');
+	await page.locator('#dev-import').fill('http://192.0.2.10/config.local.json');
 	await pressOkOn(page, '[data-action="developer-import"]');
 	await expect(page.locator('#developer-save-status')).toHaveText('Imported 2 cameras, log server, alert service');
 	const prefs = await readPrefs(page);
-	expect(prefs.loggerServer).toBe('192.168.0.20:8765');
-	expect(prefs.alertsUrl).toBe('http://192.168.0.11:8790');
+	expect(prefs.loggerServer).toBe('192.0.2.20:8765');
+	expect(prefs.alertsUrl).toBe('http://192.0.2.11:8790');
 	await expect(page.locator('.tile')).toHaveCount(2);
 	expect(formatErrors(errors), 'uncaught page errors').toBe('');
 });

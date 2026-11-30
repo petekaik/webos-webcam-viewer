@@ -24,7 +24,7 @@ webhooks, `curl`.
 3. The page now shows where to send alerts, for example:
 
    ```
-   POST http://192.168.0.13:8791/motion?camera=front&type=person
+   POST http://192.0.2.13:8791/motion?camera=front&type=person
    token=1a2b3c4d5e6f7a8b    (camera ids: front, back)
    ```
 

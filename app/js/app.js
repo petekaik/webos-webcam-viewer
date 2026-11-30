@@ -2555,7 +2555,7 @@
 
   function saveLoggerServer(value, key) {
     if (value && !parseLoggerServer(value)) {
-      devStatus('Not saved: log server must be host:port, e.g. 192.168.0.10:8765', true);
+      devStatus('Not saved: log server must be host:port, e.g. 192.0.2.10:8765', true);
       return;
     }
     prefs.loggerServer = value;
@@ -2568,7 +2568,7 @@
 
   function saveAlertsUrl(value, key) {
     if (value && !validAlertsUrl(value)) {
-      devStatus('Not saved: alert service must look like http://192.168.0.10:8790', true);
+      devStatus('Not saved: alert service must look like http://192.0.2.10:8790', true);
       return;
     }
     prefs.alertsUrl = value;
@@ -2729,11 +2729,11 @@
     list.appendChild(row);
 
     list.appendChild(devFieldRow('Log server', 'host:port of tools/logger-server.js · empty = off',
-      'logger', prefs.loggerServer, '192.168.0.10:8765', 'Save', saveLoggerServer));
+      'logger', prefs.loggerServer, '192.0.2.10:8765', 'Save', saveLoggerServer));
     list.appendChild(devFieldRow('Alert service', 'Motion-alert service address · empty = off',
-      'alerts', prefs.alertsUrl, 'http://192.168.0.10:8790', 'Save', saveAlertsUrl));
+      'alerts', prefs.alertsUrl, 'http://192.0.2.10:8790', 'Save', saveAlertsUrl));
     list.appendChild(devFieldRow('Import settings', 'Cameras and addresses from a JSON file on your network',
-      'import', '', 'http://192.168.0.10/config.local.json', 'Import', importSettings));
+      'import', '', 'http://192.0.2.10/config.local.json', 'Import', importSettings));
 
     list.appendChild(alertsRow('App version', APP_VERSION));
     list.appendChild(alertsRow('Browser', browserSummary()));

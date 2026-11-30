@@ -30,7 +30,7 @@ The package is `com.petekaik.webcamviewer_<version>_all.ipk`, attached to each
 2. Register the TV (use your own IP and any name; here `tv`):
 
    ```sh
-   ares-setup-device -a tv -i "username=prisoner" -i "host=192.168.0.50" -i "port=9922"
+   ares-setup-device -a tv -i "username=prisoner" -i "host=192.0.2.50" -i "port=9922"
    ares-novacom -d tv -k          # fetches the SSH key; asks for the passphrase from the TV
    ares-setup-device -l           # the TV should be listed
    ```
