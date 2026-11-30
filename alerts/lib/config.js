@@ -12,16 +12,16 @@ function randomToken() {
 
 function defaultConfig() {
   return {
-    tv: { host: '192.168.0.50', port: 3000 },
+    tv: { host: '192.0.2.50', port: 3000 },
     appId: 'com.petekaik.webcamviewer',
     token: randomToken(),
     cameras: {
       // snapshot: webcam-web's cached HTTP still (~0.2 s). Preferred over rtsp, which has
       // to wait for the next keyframe (cameras send one every 5 s: grabs took 3.7-6.1 s).
-      front: { name: 'Front', snapshot: 'http://192.168.0.10/snap/front.jpg',
-        rtsp: 'rtsp://192.168.0.10:8554/front' },
-      back: { name: 'Back', snapshot: 'http://192.168.0.10/snap/back.jpg',
-        rtsp: 'rtsp://192.168.0.10:8554/back' }
+      front: { name: 'Front', snapshot: 'http://192.0.2.10/snap/front.jpg',
+        rtsp: 'rtsp://192.0.2.10:8554/front' },
+      back: { name: 'Back', snapshot: 'http://192.0.2.10/snap/back.jpg',
+        rtsp: 'rtsp://192.0.2.10:8554/back' }
     },
     // The OLED65C8 (webOS 4.4.3, fw 05.50.70) silently drops toasts that carry iconData:
     // no reply and nothing on screen (tested 11 Nov 2026). Text-only toasts work.

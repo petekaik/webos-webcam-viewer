@@ -72,11 +72,11 @@ Created on first run, with placeholder addresses. Edit it, then restart the serv
 
 ```json
 {
-  "tv": { "host": "192.168.0.50", "port": 3000 },
+  "tv": { "host": "192.0.2.50", "port": 3000 },
   "appId": "com.petekaik.webcamviewer",
   "token": "<random, generated on first run>",
   "cameras": {
-    "front": { "name": "Front", "snapshot": "http://192.168.0.10/snap/front.jpg", "rtsp": "rtsp://192.168.0.10:8554/front" },
+    "front": { "name": "Front", "snapshot": "http://192.0.2.10/snap/front.jpg", "rtsp": "rtsp://192.0.2.10:8554/front" },
     "back":  { "name": "Back" }
   },
   "toastIcon": false,

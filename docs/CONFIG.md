@@ -25,8 +25,8 @@ Typing URLs with a remote is slow. Instead put one JSON file on your own network
 ```json
 {
   "cameras": [
-    { "id": "front", "name": "Front yard", "hls": "http://192.168.0.10/hls/front/index.m3u8", "snapshot": "http://192.168.0.10/snap/front.jpg" },
-    { "id": "back",  "name": "Back yard",  "hls": "http://192.168.0.10/hls/back/index.m3u8",  "snapshot": "" }
+    { "id": "front", "name": "Front yard", "hls": "http://192.0.2.10/hls/front/index.m3u8", "snapshot": "http://192.0.2.10/snap/front.jpg" },
+    { "id": "back",  "name": "Back yard",  "hls": "http://192.0.2.10/hls/back/index.m3u8",  "snapshot": "" }
   ],
   "loggerServer": "",
   "alertsUrl": "",
@@ -41,7 +41,7 @@ Every key is optional, and only the keys present are changed.
 |---|---|
 | `cameras` | 1–4 cameras. `id`: short unique text. `name`: required. `hls`: required `http(s)` URL. `snapshot`: optional. Replaces the whole camera list. |
 | `loggerServer` | `host:port` of a log server for debugging (see [Developer](#settings-reference)); empty turns it off. |
-| `alertsUrl` | Base URL of the [alert service](../alerts/README.md), e.g. `http://192.168.0.10:8790`; empty turns it off. |
+| `alertsUrl` | Base URL of the [alert service](../alerts/README.md), e.g. `http://192.0.2.10:8790`; empty turns it off. |
 | `debug` | `true` to send the app's log lines to `loggerServer`. |
 | `confirmExit` | Show "Exit Webcam Viewer?" on Back from the grid. |
 | `tvAlerts` | `true` to receive motion alerts on the TV itself ([TV-ALERTS.md](TV-ALERTS.md)). |
